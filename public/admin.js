@@ -126,16 +126,22 @@
     });
   }
 
+  // Première ligne non vide du texte, en guise de titre
+  function resume(a) {
+    var ligne = (a.titre || a.texte.split("\n").map(function (l) { return l.trim(); }).filter(Boolean)[0] || "");
+    return ligne.length > 140 ? ligne.slice(0, 137) + "…" : ligne;
+  }
+
   function carte(a) {
     var c = el("article", "act");
     var tete = el("div", "act-tete");
     tete.appendChild(el("span", "tag", a.ddfas));
-    if (a.theme) tete.appendChild(el("span", "tag clair", a.theme));
+    if (a.lieu) tete.appendChild(el("span", "tag clair", a.lieu));
     c.appendChild(tete);
-    c.appendChild(el("h3", "", a.titre));
+    c.appendChild(el("h3", "", resume(a)));
 
     var dl = el("dl", "meta");
-    [["Lieu", a.lieu], ["Structure", a.structure], ["Public", a.cibles], ["Participants", a.participants],
+    [["Structure", a.structure], ["Public", a.cibles], ["Participants", a.participants],
       ["Autorités / partenaires", a.partenaires]]
       .forEach(function (p) {
         if (!p[1]) return;
@@ -166,7 +172,7 @@
         var img = el("img");
         img.src = "/api/photo/" + p;
         img.loading = "lazy";
-        img.alt = a.titre;
+        img.alt = a.ddfas;
         lien.appendChild(img);
         g.appendChild(lien);
       });

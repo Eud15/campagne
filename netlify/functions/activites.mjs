@@ -51,15 +51,13 @@ export default async (req) => {
       structure: champ("structure"),
       date: champ("date"),
       lieu: champ("lieu"),
-      titre: champ("titre"),
-      theme: champ("theme"),
       cibles: champ("cibles"),
       participants: champ("participants", 10),
       partenaires: champ("partenaires", 500),
       texte: champ("texte", 10000),
     };
-    if (!a.ddfas || !/^\d{4}-\d{2}-\d{2}$/.test(a.date) || !a.titre || !a.texte) {
-      return json({ erreur: "Merci de remplir la DDFAS, la date, le titre et le texte." }, 400);
+    if (!a.ddfas || !/^\d{4}-\d{2}-\d{2}$/.test(a.date) || !a.texte) {
+      return json({ erreur: "Merci de remplir la DDFAS, la date et le texte." }, 400);
     }
 
     a.id = crypto.randomUUID();

@@ -138,7 +138,6 @@
     var manquants = [];
     if (!form.ddfas.value) manquants.push("la DDFAS");
     if (!form.date.value) manquants.push("la date");
-    if (!form.titre.value.trim()) manquants.push("le titre");
     if (!form.texte.value.trim()) manquants.push("le texte");
     if (codeRequis && !form.code.value.trim()) manquants.push("le code d'accès");
     if (manquants.length) {
@@ -192,15 +191,15 @@
   function reussite(rep) {
     var j = rep.jour ? " (" + rep.jour + ")" : "";
     document.getElementById("confirmation-texte").textContent =
-      "Merci ! L'activité « " + form.titre.value.trim() + " »" + j + " a été enregistrée avec " +
-      photos.length + " photo" + (photos.length > 1 ? "s" : "") + ".";
+      "Merci ! L'activité de la " + form.ddfas.value + j + " a été enregistrée " +
+      (photos.length ? "avec " + photos.length + " photo" + (photos.length > 1 ? "s" : "") : "sans photo") + ".";
     form.hidden = true;
     confirmation.hidden = false;
     window.scrollTo(0, 0);
   }
 
   document.getElementById("autre").addEventListener("click", function () {
-    ["titre", "theme", "lieu", "texte", "cibles", "participants", "partenaires"].forEach(function (k) {
+    ["lieu", "texte", "cibles", "participants", "partenaires"].forEach(function (k) {
       form.elements[k].value = "";
     });
     photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
