@@ -1,0 +1,12 @@
+{
+  "name": "remontee-16jours",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node outils/dev.mjs",
+    "recuperer": "node outils/recuperer.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

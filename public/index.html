@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remontée des activités · 16 jours d'activisme</title>
+  <meta name="description" content="Envoi des activités des DDFAS pendant la campagne des 16 jours d'activisme contre les violences faites aux filles et aux femmes.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-inner">
+      <div class="logos">
+        <img src="logo-16-jours-blanc.png" alt="16 jours d'activisme">
+        <span class="sep"></span>
+        <img src="logo-benin-dit-non-blanc.png" alt="Le Bénin dit non aux violences">
+      </div>
+      <p class="surtitre">25 novembre – 10 décembre 2026</p>
+      <h1>Remontée des <span class="accent">activités</span></h1>
+      <p class="chapo">Envoyez ici chaque activité menée dans votre département : le texte et les photos, comme vous le faites sur WhatsApp.</p>
+    </div>
+  </header>
+
+  <main>
+    <form id="formulaire" novalidate>
+      <section class="carte">
+        <h2><span class="num">1</span> Qui envoie</h2>
+        <div class="champ">
+          <label for="ddfas">DDFAS <span class="req">*</span></label>
+          <select id="ddfas" name="ddfas" required>
+            <option value="">Choisir le département</option>
+            <option>DDFAS Alibori</option>
+            <option>DDFAS Atacora</option>
+            <option>DDFAS Atlantique</option>
+            <option>DDFAS Borgou</option>
+            <option>DDFAS Collines</option>
+            <option>DDFAS Couffo</option>
+            <option>DDFAS Donga</option>
+            <option>DDFAS Littoral</option>
+            <option>DDFAS Mono</option>
+            <option>DDFAS Ouémé</option>
+            <option>DDFAS Plateau</option>
+            <option>DDFAS Zou</option>
+            <option>Direction centrale / autre structure</option>
+          </select>
+        </div>
+        <div class="grille">
+          <div class="champ">
+            <label for="auteur">Votre nom <span class="opt">(facultatif)</span></label>
+            <input type="text" id="auteur" name="auteur" autocomplete="name">
+          </div>
+          <div class="champ">
+            <label for="telephone">Téléphone <span class="opt">(facultatif)</span></label>
+            <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+      </section>
+
+      <section class="carte">
+        <h2><span class="num">2</span> L'activité</h2>
+        <div class="grille">
+          <div class="champ">
+            <label for="date">Date de l'activité <span class="req">*</span></label>
+            <input type="date" id="date" name="date" required min="2026-11-01" max="2026-12-31">
+            <span class="jour-badge" id="jour-badge"></span>
+          </div>
+          <div class="champ">
+            <label for="lieu">Lieu <span class="opt">(commune, localité)</span></label>
+            <input type="text" id="lieu" name="lieu" placeholder="Ex. Cobly, CEG de Cobly">
+          </div>
+        </div>
+        <div class="champ">
+          <label for="titre">Titre de l'activité <span class="req">*</span></label>
+          <input type="text" id="titre" name="titre" required placeholder="Ex. Sensibilisation des élèves sur les mariages précoces">
+        </div>
+        <div class="champ">
+          <label for="theme">Thème <span class="opt">(facultatif)</span></label>
+          <input type="text" id="theme" name="theme" list="themes" placeholder="Ex. Grossesses et mariages précoces">
+          <datalist id="themes">
+            <option>Grossesses et mariages précoces</option>
+            <option>Violences basées sur le genre en milieu scolaire</option>
+            <option>Violences sexuelles</option>
+            <option>Travail des enfants</option>
+            <option>Violences conjugales</option>
+            <option>Violences numériques</option>
+            <option>Autonomisation des femmes</option>
+            <option>Prise en charge des survivantes</option>
+          </datalist>
+        </div>
+        <div class="champ">
+          <label for="texte">Texte <span class="req">*</span></label>
+          <textarea id="texte" name="texte" required placeholder="Collez ici le texte de votre publication ou décrivez l'activité : ce qui a été fait, qui était présent, les messages clés…"></textarea>
+        </div>
+
+        <details class="plus">
+          <summary>Ajouter des précisions (facultatif)</summary>
+          <div class="contenu">
+            <div class="champ">
+              <label for="structure">Structure organisatrice</label>
+              <input type="text" id="structure" name="structure" placeholder="Ex. GUPS de Cobly">
+            </div>
+            <div class="grille">
+              <div class="champ">
+                <label for="cibles">Public touché</label>
+                <input type="text" id="cibles" name="cibles" placeholder="Ex. élèves, artisans, leaders religieux">
+              </div>
+              <div class="champ">
+                <label for="participants">Nombre de participants</label>
+                <input type="number" id="participants" name="participants" min="0" inputmode="numeric">
+              </div>
+            </div>
+            <div class="champ">
+              <label for="partenaires">Autorités et partenaires présents</label>
+              <input type="text" id="partenaires" name="partenaires" placeholder="Ex. Préfet, Maire, Police républicaine, ONG…">
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="carte">
+        <h2><span class="num">3</span> Les photos</h2>
+        <label class="zone-photos" for="photos">
+          + Ajouter des photos
+          <small>Jusqu'à 10 photos. Elles sont allégées avant l'envoi.</small>
+          <input type="file" id="photos" accept="image/*" multiple>
+        </label>
+        <div class="apercus" id="apercus"></div>
+      </section>
+
+      <div class="champ" id="bloc-code" hidden>
+        <section class="carte">
+          <label for="code">Code d'accès <span class="req">*</span></label>
+          <input type="text" id="code" name="code" autocomplete="off">
+          <p class="aide">Le code a été communiqué dans le groupe des DDFAS.</p>
+        </section>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="site_web">Ne pas remplir</label>
+        <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn large" id="envoyer">Envoyer l'activité</button>
+      <div class="progression" id="progression"><div></div></div>
+      <div class="message" id="message" role="status"></div>
+    </form>
+
+    <section class="carte confirmation" id="confirmation" hidden>
+      <div class="coche">✓</div>
+      <h2>Activité bien reçue</h2>
+      <p id="confirmation-texte">Merci pour votre remontée.</p>
+      <button type="button" class="btn" id="autre">Envoyer une autre activité</button>
+    </section>
+  </main>
+
+  <footer>Ministère de la Famille et des Affaires Sociales · Campagne des 16 jours d'activisme</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
