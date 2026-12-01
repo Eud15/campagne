@@ -45,14 +45,14 @@
   // ---------- Mémoriser l'expéditeur ----------
   try {
     var memo = JSON.parse(localStorage.getItem(MEMO) || "{}");
-    ["ddfas", "auteur", "telephone", "structure"].forEach(function (k) {
+    ["ddfas", "structure"].forEach(function (k) {
       if (memo[k]) form.elements[k].value = memo[k];
     });
   } catch (e) {}
   function memoriser() {
     try {
       var m = {};
-      ["ddfas", "auteur", "telephone", "structure"].forEach(function (k) { m[k] = form.elements[k].value; });
+      ["ddfas", "structure"].forEach(function (k) { m[k] = form.elements[k].value; });
       localStorage.setItem(MEMO, JSON.stringify(m));
     } catch (e) {}
   }

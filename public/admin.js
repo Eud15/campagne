@@ -136,7 +136,7 @@
 
     var dl = el("dl", "meta");
     [["Lieu", a.lieu], ["Structure", a.structure], ["Public", a.cibles], ["Participants", a.participants],
-      ["Autorités / partenaires", a.partenaires], ["Envoyé par", [a.auteur, a.telephone].filter(Boolean).join(" · ")]]
+      ["Autorités / partenaires", a.partenaires]]
       .forEach(function (p) {
         if (!p[1]) return;
         dl.appendChild(el("dt", "", p[0]));

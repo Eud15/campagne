@@ -48,8 +48,6 @@ export default async (req) => {
     const champ = (k, max = 300) => String(form.get(k) || "").trim().slice(0, max);
     const a = {
       ddfas: champ("ddfas"),
-      auteur: champ("auteur"),
-      telephone: champ("telephone"),
       structure: champ("structure"),
       date: champ("date"),
       lieu: champ("lieu"),
